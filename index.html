@@ -88,37 +88,38 @@
         /* Three-Deity Auspicious Header Row */
         .deity-trio {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
             align-items: end;
-            max-width: 640px;
-            margin: 0 auto 22px;
-            padding-bottom: 14px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--border-gold);
         }
         .deity-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 5px;
+            min-width: 0;
         }
         .deity-avatar {
-            width: 86px;
-            height: 86px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: #ffffff;
-            border: 2px solid var(--gold-primary);
-            box-shadow: 0 6px 16px rgba(197, 155, 69, 0.22);
+            border: 1.5px solid var(--gold-primary);
+            box-shadow: 0 4px 12px rgba(197, 155, 69, 0.2);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 4px;
+            padding: 3px;
         }
         .deity-item.center-deity .deity-avatar {
-            width: 96px;
-            height: 96px;
-            border-width: 2.5px;
+            width: 60px;
+            height: 60px;
+            border-width: 2px;
         }
         .deity-avatar img {
             width: 100%;
@@ -131,21 +132,23 @@
             object-fit: contain;
         }
         .deity-mantra {
-            font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-            font-size: 0.92rem;
+            font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+            font-size: 0.65rem;
             font-weight: 700;
             color: var(--maroon-deep);
-            letter-spacing: 0.3px;
-            line-height: 1.3;
+            letter-spacing: 0.1px;
+            line-height: 1.2;
+            white-space: nowrap;
         }
 
         .mantra-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.55rem;
+            font-size: clamp(1rem, 4.4vw, 1.55rem);
             font-weight: 700;
             color: var(--maroon-deep);
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 6px;
+            white-space: nowrap;
         }
 
         .mantra-sub {
@@ -254,11 +257,12 @@
 
         .event-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
+            font-size: clamp(1rem, 4.3vw, 1.5rem);
             font-weight: 700;
             color: var(--maroon-deep);
-            letter-spacing: 1.8px;
+            letter-spacing: 1.5px;
             margin-bottom: 12px;
+            white-space: nowrap;
         }
 
         .event-detail {
@@ -486,21 +490,39 @@
 
         @media (max-width: 600px) {
             .invitation-wrapper {
-                padding: 28px 16px 38px;
+                padding: 24px 10px 36px;
             }
             .deity-trio {
-                gap: 6px;
+                gap: 3px;
             }
             .deity-avatar {
-                width: 68px;
-                height: 68px;
+                width: 38px;
+                height: 38px;
+                border-width: 1.5px;
+                padding: 2px;
             }
             .deity-item.center-deity .deity-avatar {
-                width: 76px;
-                height: 76px;
+                width: 44px;
+                height: 44px;
+                border-width: 1.8px;
             }
             .deity-mantra {
-                font-size: 0.76rem;
+                font-size: clamp(0.44rem, 2.2vw, 0.55rem);
+                letter-spacing: -0.2px;
+                white-space: nowrap;
+            }
+            .mantra-title {
+                font-size: clamp(0.95rem, 4.3vw, 1.25rem);
+                letter-spacing: 1px;
+                white-space: nowrap;
+            }
+            .event-card {
+                padding: 22px 12px;
+            }
+            .event-title {
+                font-size: clamp(0.92rem, 4.1vw, 1.2rem);
+                letter-spacing: 0.9px;
+                white-space: nowrap;
             }
             .music-controller {
                 bottom: 14px;
@@ -611,9 +633,9 @@
         </header>
 
         <!-- 2. Reception Illustration -->
-           <div class="scene-banner reveal" id="reception-banner-slot">
+        <div class="scene-banner reveal" id="reception-banner-slot">
             <img src="Reception1.jpg" width="1672" height="941" alt="Wedding Reception – illustrated bride and groom standing hand in hand under starry night lights surrounded by smiling guests holding flowers"
-                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#1e1b38\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#fde68a\' font-family=\'Cinzel, serif\' font-size=\'24\'>Wedding Reception</text></svg>';">
+                 onerror="this.parentElement.innerHTML='<svg viewBox='0 0 800 220' xmlns='http://www.w3.org/2000/svg'><rect width='800' height='220' fill='#1e1b38'/><text x='400' y='115' text-anchor='middle' fill='#fde68a' font-family='Cinzel, serif' font-size='24'>Wedding Reception</text></svg>';">
         </div>
 
         <!-- Couple Announcement -->
@@ -654,8 +676,8 @@
 
             <div class="box-inner-divider"></div>
 
-            <p class="kids-welcome-text">Tiny feet and big smiles await to greet you! </p>
-                <p></p>Please come join the celebration and bless our dear Uncle &amp; Aunt.</p>
+            <p class="kids-welcome-text">Tiny feet and big smiles await to greet you!<br>
+            Please come join the celebration and bless our dear Uncle &amp; Aunt.</p>
             <p class="kids-welcome-names">— Kedar, Dhanika &amp; Shivarth</p>
         </footer>
 
@@ -664,7 +686,7 @@
             <h3 class="compliments-heading">R.S.V.P</h3>
             <p class="rsvp-names">Mr. Rohitkumar Panchal &amp; Mrs. Smitaben Panchal</p>
             <p class="rsvp-phones">
-                 <a href="tel:+919924434326">+91 9924434326</a> &amp; <a href="tel:+917622076332">+91 7622076332</a>
+                <a href="tel:+919924434326">+91 9924434326</a> &amp; <a href="tel:+917622076332">+91 7622076332</a>
             </p>
         </section>
     </main>
@@ -790,7 +812,7 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. Soft Flute "Tum Se Hi (Instrumental)" Controller (SoundCloud Primary)
+        // 3. Soft Flute "Tum Se Hi (Instrumental)" Controller (SoundCloud Primary - exact wedding invitation tune)
         const btn = document.getElementById('music-btn');
         const icon = document.getElementById('music-icon');
         const status = document.getElementById('music-status');
@@ -841,7 +863,7 @@
                 return;
             }
 
-            // Always play the soft flute SoundCloud track (rushielmusic/tum-se-hi-instrumental) first
+            // Always play the exact soft flute SoundCloud track (rushielmusic/tum-se-hi-instrumental) first
             if (scReady && scWidget) {
                 scWidget.setVolume(100);
                 scWidget.play();
