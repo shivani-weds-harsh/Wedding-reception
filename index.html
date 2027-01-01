@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivani &amp; Harsh — Wedding Invitation</title>
+    <title>Harsh &amp; Shivani — Reception Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Gujarati:wght@600;700&display=swap" rel="stylesheet">
     <style>
         
         :root {
@@ -28,10 +28,9 @@
         }
 
         body {
-            background-color: #f3e7d3;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(197, 155, 69, 0.15) 0%, transparent 60%),
-                repeating-linear-gradient(45deg, rgba(197, 155, 69, 0.03) 0px, rgba(197, 155, 69, 0.03) 2px, transparent 2px, transparent 10px);
+            background-color: #eef6ff;
+            background-image: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #f3e8ff 100%);
+            background-attachment: fixed;
             color: var(--text-dark);
             font-family: 'Cormorant Garamond', Georgia, serif;
             line-height: 1.6;
@@ -39,7 +38,7 @@
             padding: 24px 12px 95px;
         }
 
-        /* Petal Canvas */
+        /* Sparkling Stars Canvas */
         #petal-canvas {
             position: fixed;
             top: 0;
@@ -83,46 +82,93 @@
             display: flex;
             justify-content: center;
             gap: 18px;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
-        /* Ganesha Emblem & Mantra */
-        .ganesha-emblem {
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 12px;
+        /* Three-Deity Auspicious Header Row */
+        .deity-trio {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            align-items: end;
+            max-width: 640px;
+            margin: 0 auto 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+        .deity-item {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+        }
+        .deity-avatar {
+            width: 86px;
+            height: 86px;
             border-radius: 50%;
             background: #ffffff;
             border: 2px solid var(--gold-primary);
-            box-shadow: 0 6px 18px rgba(197, 155, 69, 0.22);
-            color: var(--maroon-deep);
+            box-shadow: 0 6px 16px rgba(197, 155, 69, 0.22);
             overflow: hidden;
-            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
         }
-        .ganesha-emblem img {
+        .deity-item.center-deity .deity-avatar {
+            width: 96px;
+            height: 96px;
+            border-width: 2.5px;
+        }
+        .deity-avatar img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             border-radius: 50%;
+        }
+        .deity-item.center-deity .deity-avatar img,
+        .deity-item.left-deity .deity-avatar img {
+            object-fit: contain;
+        }
+        .deity-mantra {
+            font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 0.3px;
+            line-height: 1.3;
         }
 
         .mantra-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.05rem;
+            font-size: 1.55rem;
             font-weight: 700;
             color: var(--maroon-deep);
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
         }
 
         .mantra-sub {
             font-style: italic;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
+            font-weight: 600;
             color: var(--text-muted);
-            margin-bottom: 24px;
+            margin-bottom: 8px;
+        }
+
+        .tagline-highlight {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--maroon-deep);
+            margin-bottom: 12px;
+        }
+
+        .intro-poem {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            max-width: 580px;
+            margin: 0 auto 24px;
         }
 
         /* Ornamental Divider */
@@ -161,13 +207,9 @@
             height: auto;
             object-fit: cover;
         }
-        #wedding-banner-slot img {
-            max-height: 540px;
-            object-position: center center;
-        }
         #reception-banner-slot img {
             max-height: 460px;
-            object-position: center 85%;
+            object-position: center center;
         }
 
         /* Couple Typography */
@@ -227,6 +269,21 @@
             margin: 6px 0;
         }
 
+        .welcome-board-box {
+            max-width: 440px;
+            margin: 14px auto 16px;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold-primary);
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(59, 35, 22, 0.12);
+            background: #fffdf8;
+        }
+        .welcome-board-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
         .event-venue {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.95rem;
@@ -258,44 +315,89 @@
             box-shadow: 0 6px 16px rgba(128, 27, 27, 0.35);
         }
 
-        /* Blessing & RSVP Box */
+        /* Unified Invited By & Kids Welcome Footer Box */
         .rsvp-box {
             background-color: #f8ebd4;
             border: 1px solid var(--gold-primary);
             border-radius: 10px;
-            padding: 26px 22px;
-            margin-top: 32px;
+            padding: 24px 20px;
+            margin-top: 28px;
         }
 
-        .blessing-quote {
-            font-style: italic;
-            font-size: 1.18rem;
-            color: var(--text-dark);
-            max-width: 580px;
-            margin: 0 auto 18px;
+        .compliments-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
         }
 
         .compliments {
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--maroon-deep);
-            margin-bottom: 12px;
-        }
-
-        .rsvp-numbers {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             font-weight: 600;
             color: var(--text-dark);
-            line-height: 1.8;
+            line-height: 1.65;
         }
-        .rsvp-numbers a {
+
+        .box-inner-divider {
+            width: 55%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 14px auto;
+        }
+
+        .kids-welcome-text {
+            font-style: italic;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            max-width: 560px;
+            margin: 0 auto 6px;
+        }
+
+        .kids-welcome-names {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 1.2px;
+        }
+
+        /* RSVP Section Box */
+        .rsvp-contact-box {
+            background: linear-gradient(180deg, rgba(252, 247, 238, 0.94) 0%, rgba(248, 235, 212, 0.78) 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 10px;
+            padding: 22px 20px;
+            margin-top: 18px;
+        }
+
+        .rsvp-names {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .rsvp-phones {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--maroon-deep);
+        }
+
+        .rsvp-phones a {
             color: var(--maroon-deep);
             text-decoration: none;
+            border-bottom: 1px dotted var(--gold-primary);
+            transition: color 0.2s ease;
         }
-        .rsvp-numbers a:hover {
-            text-decoration: underline;
+
+        .rsvp-phones a:hover {
+            color: var(--maroon-hover);
         }
 
         /* Floating Music Player Bar (No Song Title Displayed) */
@@ -386,12 +488,25 @@
             .invitation-wrapper {
                 padding: 28px 16px 38px;
             }
+            .deity-trio {
+                gap: 6px;
+            }
+            .deity-avatar {
+                width: 68px;
+                height: 68px;
+            }
+            .deity-item.center-deity .deity-avatar {
+                width: 76px;
+                height: 76px;
+            }
+            .deity-mantra {
+                font-size: 0.76rem;
+            }
             .music-controller {
                 bottom: 14px;
                 right: 14px;
                 padding: 8px 15px;
             }
-            #wedding-banner-slot img,
             #reception-banner-slot img {
                 max-height: 380px;
             }
@@ -416,7 +531,7 @@
         </iframe>
     </div>
 
-    <!-- Petal Shower Canvas -->
+    <!-- Sparkling Stars Shower Canvas -->
     <canvas id="petal-canvas"></canvas>
 
     <!-- Main Invitation Card -->
@@ -461,77 +576,97 @@
             </svg>
         </div>
 
-        <!-- 1. Ganesha Emblem & Auspicious Invocation -->
+        <!-- 1. Three-Deity Auspicious Header & Reception Invitation -->
         <header class="reveal visible">
-            <div class="ganesha-emblem" id="ganesha-slot" title="Shubh Aarambh">
-                <img src="https://m.media-amazon.com/images/I/7113COrBIEL.jpg" alt="Lord Ganesha" referrerpolicy="no-referrer"
-                     onerror="this.parentElement.innerHTML='<svg width=\'42\' height=\'42\' viewBox=\'0 0 64 64\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M32 10 C26 10 22 15 22 21 C22 26 25 29 29 31 C27 36 22 39 18 38 C15 37 14 34 16 32\' /><path d=\'M32 10 C38 10 42 15 42 21 C42 25 39 29 35 31 C33 35 34 42 39 45 C42 47 45 45 44 42\' /><path d=\'M22 18 C16 17 13 21 15 26 C16 29 20 30 23 28\' /><path d=\'M42 18 C48 17 51 21 49 26 C48 29 44 30 41 28\' /><path d=\'M26 10 L32 4 L38 10\' /><circle cx=\'32\' cy=\'18\' r=\'1.5\' fill=\'currentColor\'/><path d=\'M20 52 C24 48 40 48 44 52\' /></svg>';">
+            <div class="deity-trio">
+                <div class="deity-item left-deity">
+                    <div class="deity-avatar">
+                        <img src="khodiar maa.jpg" alt="Shri Khodiar maa">
+                    </div>
+                    <p class="deity-mantra">|| Shri Khodiar maa ||</p>
+                </div>
+
+                <div class="deity-item center-deity">
+                    <div class="deity-avatar">
+                        <img src="Ganesh.jpg" alt="Shri Ganeshaya Namah">
+                    </div>
+                    <p class="deity-mantra">|| Shri Ganesh Namah ||</p>
+                </div>
+
+                <div class="deity-item right-deity">
+                    <div class="deity-avatar">
+                        <img src="Meldi mata.jpg" alt="Shri Meldi Maa">
+                    </div>
+                    <p class="deity-mantra">|| Shri Meldi Maa ||</p>
+                </div>
             </div>
-            <p class="mantra-title">|| Om Shri Ganeshaya Namah ||</p>
-            <p class="mantra-sub">Vakratunda Mahakaya Suryakoti Samaprabha...</p>
+
+            <p class="mantra-title">RECEPTION INVITATION</p>
+            <p class="mantra-sub">Two Cultures, Two Traditions, One Beautiful Celebration</p>
+            <p class="tagline-highlight">♡ United by Love, Blessed by Family! ♡</p>
+            <p class="intro-poem">
+                With the blessings of our elders and the love of our families,<br>
+                Two beautiful cultures come together, two families unite,<br>
+                and two hearts begin a beautiful journey of togetherness.
+            </p>
         </header>
 
-        <!-- 2. Hindu Wedding Ceremony Photo (beachside mandap at sunset) -->
-        <div class="scene-banner reveal visible" id="wedding-banner-slot">
-            <img src="wedding-ceremony.jpg" width="1672" height="941" alt="Shubh Vivah Ceremony – bride and groom seated before the sacred fire beneath a flower-decked mandap on the beach at sunset"
-                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#fde6c4\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#801b1b\' font-family=\'Cinzel, serif\' font-size=\'24\'>Shubh Vivah</text></svg>';">
+        <!-- 2. Reception Illustration -->
+           <div class="scene-banner reveal" id="reception-banner-slot">
+            <img src="Reception1.jpg" width="1672" height="941" alt="Wedding Reception – illustrated bride and groom standing hand in hand under starry night lights surrounded by smiling guests holding flowers"
+                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#1e1b38\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#fde68a\' font-family=\'Cinzel, serif\' font-size=\'24\'>Wedding Reception</text></svg>';">
         </div>
 
         <!-- Couple Announcement -->
         <section class="reveal">
-            <p class="lead-text">We cordially invite you to the auspicious wedding of our beloved daughter,</p>
-            <h1 class="couple-name">SHIVANI CHATTERJEE</h1>
-            <p class="parents-text">(Daughter of Mrs. Rita Rani Chatterjee &amp; Late Nilotpal Chatterjee)</p>
-
-            <p class="weds-script">weds</p>
-
+            <p class="lead-text">We cordially invite you to the auspicious wedding reception of our beloved</p>
             <h1 class="couple-name">HARSH ROHITKUMAR PANCHAL</h1>
             <p class="parents-text">(Son of Mrs. Smitaben Panchal &amp; Mr. Rohitkumar Panchal)</p>
+
+            <p class="weds-script">With</p>
+
+            <h1 class="couple-name">SHIVANI CHATTERJEE</h1>
+            <p class="parents-text">(Daughter of Mrs. Rita Rani Chatterjee &amp; Late Nilotpal Chatterjee)</p>
         </section>
 
         <div class="divider"><span>✽</span></div>
 
-        <!-- Wedding Event Card -->
+        <!-- Reception Ceremony Event Card -->
         <section class="event-card reveal">
-            <h2 class="event-title">SHUBH VIVAH</h2>
-            <p class="event-detail">Wednesday, 27th January 2027 &nbsp;|&nbsp; 11:00 AM Onwards</p>
-            <p class="event-venue">Venue: Dhananjoy Das Kathia Baba Sevashram, Marine Drive Rd, Baliapanda Housing Board Colony, Puri, Odisha</p>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Kathia+Baba+Ashram+Puri+Odisha" target="_blank" rel="noopener noreferrer">
-                <span>📍</span> View Wedding Venue on Google Maps
-            </a>
-        </section>
-
-        <!-- 3. Reception Illustration -->
-        <div class="scene-banner reveal" id="reception-banner-slot">
-            <img src="https://i.pinimg.com/736x/33/ff/0e/33ff0e4d646f7443de9d8d6d0d322578.jpg" alt="Wedding Reception" referrerpolicy="no-referrer"
-                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#1e1b38\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#fde68a\' font-family=\'Cinzel, serif\' font-size=\'24\'>Wedding Reception</text></svg>';">
-        </div>
-
-        <!-- Reception Event Card -->
-        <section class="event-card reveal">
-            <p class="lead-text">We cordially invite you to join us in celebrating the joyous reception of our beloved son &amp; daughter-in-law,</p>
-            <h2 class="event-title">WEDDING RECEPTION</h2>
-            <p class="event-detail">Sunday, 31st January 2027 &nbsp;|&nbsp; 6:00 PM Onwards</p>
-            <p class="event-venue">Venue: AMC Party Plot, Shri Khandubhai Desai Marg, Kailash Nagar, Bapunagar, Ahmedabad, Gujarat</p>
-            <a class="map-btn" href="https://maps.app.goo.gl/bD7QZQpCEKGr4FtD9" target="_blank" rel="noopener noreferrer">
+            <h2 class="event-title">RECEPTION CEREMONY</h2>
+            <p class="event-detail">📅 31st January 2027 (Sunday)</p>
+            <p class="event-detail">🕒 Time : 7:00 PM onwards</p>
+            <div class="welcome-board-box">
+                <img src="welcome board.jpg" alt="Welcome to the Reception - HS - Harsh &amp; Shivani">
+            </div>
+            <p class="event-venue">📍 Venue: Municipal Community Hall's Party Plot, Opp. Ganesh College, Ranip, Ahmedabad – 380013.</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Municipal+Community+Hall+Party+Plot+Opp+Ganesh+College+Ranip+Ahmedabad+380013" target="_blank" rel="noopener noreferrer">
                 <span>📍</span> View Reception Venue on Google Maps
             </a>
         </section>
 
-        <!-- Blessings & City-Specific RSVP Footer -->
+        <!-- Unified Invited By & Kids Welcome Section -->
         <footer class="rsvp-box reveal">
-            <p class="blessing-quote">
-                With joyful hearts and deepest respect, we warmly invite you to bless the couple and grace these auspicious celebrations with your presence &mdash; your presence would truly mean the world to us.
-            </p>
+            <h3 class="compliments-heading">Invited by</h3>
             <p class="compliments">
-                With Best Compliments from<br>
-                Chatterjee &amp; Panchal Families
+                Rohit Panchal &amp; Smita Panchal, Twinkle Patel &amp; Trushar Kumar Patel<br>
+                and the Entire PANCHAL FAMILY
             </p>
-            <div class="rsvp-numbers">
-                <div>RSVP (Puri- Wedding):<br> <a href="tel:+919861212391">+91 9861212391</a></div>
-                <div>RSVP (Ahmedabad- Reception):<br> <a href="tel:+919924434326">+91 9924434326</a></div>
-            </div>
+
+            <div class="box-inner-divider"></div>
+
+            <p class="kids-welcome-text">“Tiny feet and big smiles await to greet you! Please come join the celebration and bless our dear Uncle &amp; Aunt.”</p>
+            <p class="kids-welcome-names">— Kedar, Dhanika &amp; Shivarth</p>
         </footer>
+
+        <!-- RSVP Section -->
+        <section class="rsvp-contact-box reveal">
+            <h3 class="compliments-heading">R.S.V.P</h3>
+            <p class="rsvp-names">Mr. Rohitkumar Panchal &amp; Mrs. Smitaben Panchal</p>
+            <p class="rsvp-phones">
+                 <a href="tel:+919924434326">9924434326</a> &amp; <a href="tel:+917622076332">7622076332</a>
+            </p>
+        </section>
     </main>
 
     <!-- Minimal Play/Pause Button (No Song Title Displayed) -->
@@ -547,18 +682,18 @@
     <script src="https://w.soundcloud.com/player/api.js"></script>
 
     <script>
-        // 1. Rose & Marigold Petal Showering Animation
+        // 1. Sparkling Stars Showering Animation
         (function() {
             const canvas = document.getElementById('petal-canvas');
             const ctx = canvas.getContext('2d');
             let width, height;
-            const petals = [];
-            const petalColors = [
-                'rgba(225, 65, 85, 0.78)',
-                'rgba(244, 114, 132, 0.75)',
-                'rgba(245, 158, 11, 0.78)',
-                'rgba(234, 88, 12, 0.72)',
-                'rgba(253, 186, 116, 0.75)'
+            const stars = [];
+            const starColors = [
+                '255, 255, 255',
+                '254, 249, 195',
+                '253, 224, 71',
+                '224, 242, 254',
+                '243, 232, 255'
             ];
 
             function resize() {
@@ -568,53 +703,77 @@
             window.addEventListener('resize', resize);
             resize();
 
-            class Petal {
+            class Star {
                 constructor() {
                     this.reset(true);
                 }
                 reset(initial = false) {
                     this.x = Math.random() * width;
                     this.y = initial ? Math.random() * height : -20;
-                    this.size = 6 + Math.random() * 7;
-                    this.speedY = 0.8 + Math.random() * 1.4;
-                    this.speedX = -0.6 + Math.random() * 1.2;
+                    this.size = 3 + Math.random() * 6;
+                    this.speedY = 0.5 + Math.random() * 1.1;
+                    this.speedX = -0.35 + Math.random() * 0.7;
                     this.angle = Math.random() * Math.PI * 2;
-                    this.spin = (Math.random() - 0.5) * 0.04;
+                    this.spin = (Math.random() - 0.5) * 0.03;
+                    this.twinkleSpeed = 0.003 + Math.random() * 0.004;
+                    this.twinkleOffset = Math.random() * Math.PI * 2;
                     this.swayOffset = Math.random() * Math.PI * 2;
-                    this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                    this.rgb = starColors[Math.floor(Math.random() * starColors.length)];
                 }
                 update(time) {
                     this.y += this.speedY;
-                    this.x += this.speedX + Math.sin(time * 0.0015 + this.swayOffset) * 0.6;
+                    this.x += this.speedX + Math.sin(time * 0.0012 + this.swayOffset) * 0.4;
                     this.angle += this.spin;
                     if (this.y > height + 20 || this.x < -30 || this.x > width + 30) {
                         this.reset(false);
                     }
                 }
-                draw() {
+                draw(time) {
+                    const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * this.twinkleSpeed + this.twinkleOffset));
                     ctx.save();
                     ctx.translate(this.x, this.y);
                     ctx.rotate(this.angle);
-                    ctx.fillStyle = this.color;
+
+                    // Soft radial glow
+                    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 1.8);
+                    gradient.addColorStop(0, `rgba(${this.rgb}, ${alpha})`);
+                    gradient.addColorStop(1, `rgba(${this.rgb}, 0)`);
+                    ctx.fillStyle = gradient;
                     ctx.beginPath();
-                    ctx.moveTo(0, -this.size);
-                    ctx.bezierCurveTo(this.size * 0.9, -this.size * 0.6, this.size * 0.9, this.size * 0.6, 0, this.size);
-                    ctx.bezierCurveTo(-this.size * 0.9, this.size * 0.6, -this.size * 0.9, -this.size * 0.6, 0, -this.size);
+                    ctx.arc(0, 0, this.size * 1.8, 0, Math.PI * 2);
                     ctx.fill();
+
+                    // Four-point sparkling star
+                    ctx.fillStyle = `rgba(${this.rgb}, ${Math.min(1, alpha + 0.15)})`;
+                    ctx.beginPath();
+                    const spikes = 4;
+                    const outerRadius = this.size;
+                    const innerRadius = this.size * 0.28;
+                    for (let i = 0; i < spikes * 2; i++) {
+                        const r = i % 2 === 0 ? outerRadius : innerRadius;
+                        const currAngle = (i * Math.PI) / spikes;
+                        const sx = Math.cos(currAngle) * r;
+                        const sy = Math.sin(currAngle) * r;
+                        if (i === 0) ctx.moveTo(sx, sy);
+                        else ctx.lineTo(sx, sy);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+
                     ctx.restore();
                 }
             }
 
-            const count = Math.min(48, Math.floor(width / 22));
+            const count = Math.min(60, Math.floor(width / 18));
             for (let i = 0; i < count; i++) {
-                petals.push(new Petal());
+                stars.push(new Star());
             }
 
             function animate(time) {
                 ctx.clearRect(0, 0, width, height);
-                for (let p of petals) {
-                    p.update(time);
-                    p.draw();
+                for (let s of stars) {
+                    s.update(time);
+                    s.draw(time);
                 }
                 requestAnimationFrame(animate);
             }
